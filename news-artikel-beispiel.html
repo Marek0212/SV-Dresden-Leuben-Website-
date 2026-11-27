@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<!-- DOCTYPE: Sagt dem Browser "Das ist ein modernes HTML5-Dokument". Muss immer die erste Zeile sein. -->
+
+<html lang="de">
+<!-- <html>: Das Wurzelelement – alles andere ist darin enthalten.
+     lang="de": Teilt Browser und Suchmaschinen mit, dass der Inhalt auf Deutsch ist (wichtig für Screenreader & SEO). -->
+
+<head>
+    <!-- <head>: Unsichtbarer Bereich – enthält technische Einstellungen, Dateiverknüpfungen und Metadaten. -->
+
+    <meta charset="UTF-8">
+    <!-- charset=UTF-8: Legt die Zeichenkodierung fest.
+         UTF-8 unterstützt alle Zeichen weltweit – notwendig für Umlaute (ä, ö, ü) und Sonderzeichen. -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- viewport: Steuert wie die Seite auf mobilen Geräten dargestellt wird.
+         width=device-width: Breite passt sich der Bildschirmbreite an (kein rausgezoomtes Layout).
+         initial-scale=1.0: Beim ersten Laden ist der Zoom-Faktor 1 (also 100%, nicht rausgezoomt). -->
+
+    <link rel="stylesheet" href="style.css">
+    <!-- <link>: Verknüpft eine externe Datei mit der HTML-Seite.
+         rel="stylesheet": Sagt dem Browser, dass es eine CSS-Design-Datei ist.
+         href="style.css": Der Pfad zur Datei (hier im gleichen Ordner). -->
+
+    <script src="script.js" defer></script>
+    <!-- <script>: Bindet eine JavaScript-Datei ein.
+         src="script.js": Pfad zur JavaScript-Datei.
+         defer: "Zurückstellen" – der Browser lädt das JS, führt es aber erst aus NACHDEM das
+                gesamte HTML geladen und aufgebaut wurde. -->
+
+    <title>News-Artikel Beispiel – SV Dresden-Leuben</title>
+
+</head>
+
+<body>
+    <!-- <body>: Alles was hier drin steht ist auf der Seite sichtbar. -->
+
+    <header>
+        <div class="header-logo-title">
+            <a href="index.html"><img src="logoleuben.avif" alt="Logo vom SV Dresden-Leuben" class="header-logo"
+                    width="414" height="430"></a>
+            <h1 class="abstand1">SV-Dresden-Leuben</h1>
+        </div>
+        <div class="header-icons">
+            <div class="hero-icon-1" aria-label="Suche">
+                <img class="search-icon" src="search_70dp_1F1F1F_FILL0_wght100_GRAD0_opsz48.svg" alt="Suche">
+                <img class="search-close-icon" src="close_70dp_1A1A1A_FILL0_wght100_GRAD0_opsz48.svg" alt="Schließen">
+            </div>
+            <div class="hero-icon-2" aria-label="Menü">
+                <img class="burger-icon" src="dehaze_70dp_1A1A1A_FILL0_wght100_GRAD0_opsz48.svg" alt="Menü">
+                <img class="close-icon" src="close_70dp_1A1A1A_FILL0_wght100_GRAD0_opsz48.svg" alt="Schließen">
+            </div>
+        </div>
+        <div class="such-panel" id="such-panel">
+            <div class="such-panel-inner">
+                <input type="text" id="such-input" placeholder="Suche..." autocomplete="off">
+                <div class="such-ergebnisse" id="such-ergebnisse"></div>
+
+                <div class="quick-links-bereich">
+                    <p class="quick-links-titel">Quick Links</p>
+                    <div class="quick-links-liste">
+                        <a href="index.html" class="quick-link-tag">Startseite ↗</a>
+                        <a href="news.html" class="quick-link-tag">News ↗</a>
+                        <a href="trainingszeiten.html" class="quick-link-tag">Trainingszeiten ↗</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Ende Such-Panel -->
+    </header>
+    <div class="search-backdrop" id="search-backdrop"></div>
+    <nav>
+        <ul>
+            <li>
+                <a href="index.html" class="hover-effekt">Startseite</a>
+            </li>
+            <li class="divider"></li>
+
+            <li>
+                <a href="news.html" class="hover-effekt">News</a>
+            </li>
+
+            <!-- Trennstrich 2 -->
+            <li class="divider"></li>
+
+            <li class="nav-item-dropdown">
+                <a style="cursor: pointer;">Spielbetrieb &amp; Training<span class="chevron-hover">
+                        <img src="chevron_forward_24dp_F5F5F5_FILL0_wght400_GRAD0_opsz24.svg" alt="Chevron"></span></a>
+                <!-- &amp;: HTML-Sonderzeichen-Code für das kaufmännische &-Zeichen. -->
+                <div class="dropdown-content">
+                    <a href="trainingszeiten.html">Trainingszeiten</a>
+                    <a href="#">Mannschaften</a>
+                    <a href="#">Terminkalender & Turniere</a>
+                    <a href="#">Saison- & Turnierchronik</a>
+                </div>
+            </li>
+
+            <!-- Trennstrich 3 -->
+            <li class="divider"></li>
+
+            <li class="nav-item-dropdown">
+                <a style="cursor: pointer;">Über uns<span class="chevron-hover">
+                        <img src="chevron_forward_24dp_F5F5F5_FILL0_wght400_GRAD0_opsz24.svg" alt="Chevron"></span></a>
+                <div class="dropdown-content">
+                    <a href="#">Vorstand & Kontakt</a>
+                    <a href="#">Vereinsgeschichte</a>
+                    <a href="#">Spiellokal & Anfahrt</a>
+                    <a href="#">Mitglied werden</a>
+                    <a href="#">Satzung & Formulare</a>
+                </div>
+            </li>
+        </ul>
+    </nav>
+
+
+    <main>
+        <section class="news-article">
+            <h2 class="article-title">Lorem Ipsum</h2>
+            <hr class="article-divider">
+            <img src="pexels-cigdem-bilgin-2154409770-33647013.avif" class="article-image"
+                alt="Bild eines Schachbretts mit Figuren" loading="eager" decoding="async"
+                width="1200" height="800">
+
+            <p class="article-text">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod
+                tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et
+                justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor
+                sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor
+                invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo
+                dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.
+                Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut
+                labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et
+                ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.</p>
+
+            <p class="article-text">Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie
+                consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim
+                qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi. Lorem ipsum
+                dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore
+                magna aliquam erat volutpat.</p>
+
+            <p class="article-text">Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit
+                lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in
+                vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et
+                accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te
+                feugait nulla facilisi.</p>
+
+            <p class="article-text">Nam liber tempor cum soluta nobis eleifend option congue nihil imperdiet doming id
+                quod mazim placerat facer possim assum. Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed
+                diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim
+                veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo
+                consequat.</p>
+
+            <p class="article-text">Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie
+                consequat, vel illum dolore eu feugiat nulla facilisis.</p>
+
+            <p class="article-text">At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren,
+                no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur
+                sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed
+                diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no
+                sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing
+                elitr, At accusam aliquyam diam diam dolore dolores duo eirmod eos erat, et nonumy sed tempor et et
+                invidunt justo labore Stet clita ea et gubergren, kasd magna no rebum. sanctus sea sed takimata ut vero
+                voluptua. est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed
+                diam</p>
+            <hr class="article-divider">
+            <p class="article-date">13. November 2026</p>
+        </section>
+        <hr class="trennline1">
+    </main>
+
+    <footer>
+        <div class="grid-impressum">
+            <div class="rechtliches">
+                <p class="ueberschrift-rechtliches">Rechtliches</p>
+                <ul class="unterpunkte-rechtliches">
+                    <li><a href="impressum.html" class="impressum">Impressum ↗</a></li>
+                    <li><a href="datenschutz.html" class="datenschutz">Datenschutz ↗</a></li>
+                    <!-- Hier wird die Jahreszahl automatisch eingefügt -->
+                    <li class="copyright">&copy; <span id="jahr"></span> SV Dresden-Leuben. Alle Rechte vorbehalten.
+                    </li>
+                </ul>
+            </div>
+
+            <div class="aktuelle-version">
+                <p class="ueberschrift-version">Aktuelle Version</p>
+
+                <ul class="unterpunkte-version">
+                    <li>Version: Closed Beta</li>
+                    <li>
+                        <a class="version-liste" href="versionen-liste.html">
+                            Liste aller Versionen ↗
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <div class="sponsor-bild">
+                <a href="https://www.smi.sachsen.de/"><img src="förderung-bild.avif"
+                        alt="Gefördert durch den Freistaat Sachsen" loading="lazy" width="900" height="351"></a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+<!-- Ende des sichtbaren Bereichs -->
+
+</html>
+<!-- Ende des HTML-Dokuments. -->

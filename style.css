@@ -1,0 +1,1221 @@
+/* ==========================================================================
+   STYLE.CSS – Vollständig kommentierte Version
+   Jede CSS-Eigenschaft ist erklärt.
+   ========================================================================== */
+
+/* Standardmäßig für alle sanft scrollen */
+html {
+   scroll-behavior: auto;
+   overflow-y: scroll;
+}
+
+/* --- Basis-Reset ---
+   Viele Browser haben eigene Standard-Abstände und Größen.
+   Dieser Reset entfernt/vereinheitlicht sie, damit die Seite überall gleich aussieht. */
+*,
+/* * = "Stern-Selektor" – trifft ALLE Elemente auf der Seite */
+*::before,
+/* ::before = ein unsichtbares Pseudo-Element das vor jedem echten Element existiert */
+*::after {
+   /* ::after  = ein unsichtbares Pseudo-Element das nach jedem echten Element existiert */
+   box-sizing: border-box;
+   /* box-sizing bestimmt wie Breite/Höhe berechnet wird.
+       browser-default "content-box": width zählt NUR den Inhalt. Padding kommt obendrauf.
+       "border-box": width beinhaltet Inhalt + Padding + Border. Viel intuitiver. */
+}
+
+
+/* --- Grunddesign des gesamten Seitenbereichs --- */
+body {
+   margin: 0;
+   padding: 0;
+   background-color: whitesmoke;
+   display: flex;
+   flex-direction: column;
+   min-height: 100vh;
+   font-family: 'Inter', sans-serif;
+}
+
+main {
+   flex: 1;
+}
+
+
+/* --- Header-Layout --- */
+header {
+   display: flex;
+   /* display:flex macht den Header zu einem "Flex-Container".
+       Alle direkten Kinder (h1, div#such-bereich) werden automatisch nebeneinander angeordnet.
+       Ohne flex würden sie untereinander stehen. */
+   align-items: center;
+   /* align-items: Wie die Kinder senkrecht (vertikal) ausgerichtet werden.
+       center = alle Kinder sind vertikal in der Mitte des Headers. */
+   justify-content: space-between;
+   /* justify-content: Wie der freie Platz horizontal verteilt wird.
+       space-between = erstes Kind ganz links, letztes ganz rechts, Rest gleichmäßig verteilt.
+       So kommt die Logo-Gruppe nach links und der Such-Button nach rechts. */
+   padding: 6px 16px 6px 6px;
+   /* 6px Padding oben/unten/links, 16px Padding rechts für mehr Abstand zum Rand. */
+   position: relative;
+   background-color: whitesmoke;
+   z-index: 1000;
+}
+
+/* Logo + h1 gruppiert auf der linken Seite */
+.header-logo-title {
+   display: flex;
+   align-items: center;
+   gap: 4px;
+   /* 8px Abstand zwischen Logo und Titel */
+}
+
+/* Das Logo passt sich an die verfügbare Höhe an */
+.header-logo {
+   height: 50px;
+   width: auto;
+   display: block;
+}
+
+.abstand1,
+.abstand2 {
+   padding: 10px;
+}
+
+/* --- Haupt-Überschrift h1 --- */
+h1 {
+   margin: 0;
+   color: black;
+}
+
+/* --- Trennlinie --- */
+.trennline1 {
+   background-color: black;
+   border-radius: 2px;
+   width: 99%;
+}
+
+/* --- Startseite Hero / Bild --- */
+.hero-startseite {
+   padding: 0;
+   margin: 0;
+   display: flex;
+   align-items: flex-start;
+   /* Zwingt den rechten Bereich ganz nach oben an die Bild-Oberkante */
+}
+
+.bild-springer {
+   max-width: 570px;
+   width: 100%;
+   height: auto;
+   display: block;
+   margin: 0;
+   border-bottom-right-radius: 15px;
+   flex-shrink: 0;
+   /* Verhindert, dass das Bild schrumpft */
+}
+
+.hero-bild-index {
+   flex: 1;
+   /* Füllt exakt den gesamten Raum zwischen Bild und rechtem Bildschirmrand */
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   /* Der Block liegt mittig zwischen Bild und rechtem Rand */
+   padding: 75px 40px 0 40px;
+   /* Harmonischer Startabstand von oben passend zur Bildhöhe */
+}
+
+.hero-bild-index h2 {
+   margin: 0;
+   font-size: 48px;
+   width: 100%;
+   max-width: 550px;
+   text-align: left;
+   /* Überschrift linksbündig */
+}
+
+.hero-bild-index p {
+   margin: 0;
+   font-size: 19px;
+   line-height: 1.7;
+   max-width: 550px;
+   width: 100%;
+   text-align: left;
+   /* Absatz linksbündig, bündig unter h2 */
+   color: #333333;
+   padding-top: 32px;
+   /* Großzügigerer, edlerer Abstand zu h2 */
+}
+
+.hero-buttons {
+   width: 100%;
+   max-width: 550px;
+   display: flex;
+   gap: 20px;
+   margin-top: 48px;
+   /* Größerer Abstand zum Text, verteilt das Element schöner über die Bildhöhe */
+   justify-content: flex-start;
+   /* Beginnt exakt linksbündig an der Fluchtlinie des Textes */
+}
+
+.btn-hero {
+   padding: 14px 26px;
+   /* Vergrößert: mehr Innenabstand (Höhe & Breite) */
+   font-size: 16px;
+   /* Vergrößert: etwas größere Schrift */
+   font-weight: 600;
+   border-radius: 8px;
+   cursor: pointer;
+   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+   font-family: inherit;
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+}
+
+/* Primärer Button (Schwarz mit hellem Hover) */
+.btn-hero-primary {
+   background-color: #1a1a1a;
+   color: whitesmoke;
+   border: 1px solid #1a1a1a;
+}
+
+.btn-hero-primary:hover {
+   background-color: #333333;
+   border-color: #333333;
+}
+
+/* Sekundärer Button (Outline / Transparent) */
+.btn-hero-secondary {
+   background-color: transparent;
+   color: #1a1a1a;
+   border: 1px solid #1a1a1a;
+}
+
+.btn-hero-secondary:hover {
+   background-color: rgba(0, 0, 0, 0.05);
+}
+
+/* =========================================================
+   RESPONSIVE HERO (Tablet & Mobile Anpassungen)
+   ========================================================= */
+
+/* Alle Bildschirmgrößen außer PC/Desktop (1280px oder kleiner):
+   Schriftgrößen verkleinern sich dynamisch per clamp() */
+@media (max-width: 1280px) {
+   .hero-bild-index h2 {
+      font-size: clamp(26px, 4.5vw, 40px);
+   }
+
+   .hero-bild-index p {
+      font-size: clamp(15px, 2vw, 18px);
+      padding-top: clamp(16px, 2.5vw, 24px);
+   }
+
+   .hero-buttons {
+      margin-top: clamp(24px, 3.5vw, 36px);
+   }
+}
+
+/* Zwischenlösung Tablet Querformat / Laptop klein (1280px bis 901px):
+   Bleibt elegant nebeneinander */
+@media (max-width: 1280px) and (min-width: 901px) {
+   .bild-springer {
+      max-width: 440px;
+   }
+
+   .hero-bild-index {
+      padding: 40px 30px 0 30px;
+   }
+}
+
+/* Tablet im Hochformat & Mobile (900px und kleiner):
+   Elemente untereinander, Bild volle Breite ohne Radius */
+@media (max-width: 900px) {
+   .hero-startseite {
+      flex-direction: column;
+      align-items: center;
+   }
+
+   .bild-springer {
+      max-width: 100%;
+      border-bottom-right-radius: 0;
+   }
+
+   .hero-bild-index {
+      width: 100%;
+      padding: 40px 24px 60px 24px;
+      box-sizing: border-box;
+   }
+}
+
+/* Ab exakt 425px oder kleiner: Buttons untereinander anordnen */
+@media (max-width: 425px) {
+   .hero-buttons {
+      flex-direction: column;
+      width: 100%;
+      gap: 12px;
+   }
+
+   .btn-hero {
+      width: 100%;
+   }
+}
+
+nav {
+   background-color: #1a1a1a;
+   position: sticky;
+   top: 0;
+   z-index: 999;
+   /* Sehr dunkles Grau/Schwarz als Hintergrund der Navigationsleiste. */
+}
+
+@media only screen and (max-width: 950px) {
+   header {
+      position: sticky;
+      top: 0;
+      border-bottom: 1px solid #1a1a1a;
+   }
+
+   /* ... */
+
+   nav {
+      position: fixed;
+      top: 63px;
+      left: 0;
+      width: 100%;
+      /* restliche nav-Regeln bleiben gleich */
+   }
+}
+
+nav ul {
+   list-style: none;
+   /* Entfernt die Standard-Punkte (●) vor Listenpunkten. */
+   margin: 0;
+   padding-left: 0;
+   padding-right: 0;
+   display: flex;
+   /* Alle <li>-Einträge nebeneinander (horizontal). */
+   align-items: center;
+   /* Alle Punkte vertikal zentriert. */
+}
+
+nav ul li {
+   color: whitesmoke;
+   /* Weiße Schrift auf dem dunklen Hintergrund. */
+   padding-top: 10px;
+   /* 10px Abstand oben (gibt dem Menü Höhe). */
+   padding-bottom: 10px;
+   /* 10px Abstand unten. */
+   display: flex;
+   /* Macht jeden Listenpunkt selbst zum Flex-Container. */
+   justify-content: center;
+   align-items: center;
+   /* Inhalt des Listenpunkts vertikal und horizontal zentriert. */
+   flex: 1 1 0px;
+   /* Erzwingt eine exakt gleiche Aufteilung des Platzes für alle Menüpunkte, unabhängig von der Textlänge. */
+   position: relative;
+   /* Wichtig für die absolute Positionierung des Dropdowns. */
+}
+
+/* Trennstrich-Listenpunkte */
+nav ul li.divider {
+   width: 1px;
+   /* Nur 1 Pixel breit – ein dünner senkrechter Strich. */
+   height: 41px;
+   /* Höhe des Strichs. */
+   background-color: whitesmoke;
+   /* Helle Farbe des Strichs. */
+   opacity: 0.6;
+   /* 60% Deckkraft – leicht transparent für einen subtilen Effekt. */
+   padding: 0;
+   /* Kein Innenabstand – würde sonst den 1px-Strich breiter machen. */
+   flex: 0 0 1px;
+   /* Verhindert, dass der Trennstrich wächst oder schrumpft. */
+}
+
+/* =========================================================
+   DROPDOWN MENU
+   ========================================================= */
+
+.dropdown-content {
+   position: absolute;
+   top: 100%;
+   /* Direkt unterhalb des Listenpunkts (nav ul li) */
+   left: 0;
+   width: 100%;
+   /* Genauso breit wie das Elternelement (von Trennstrich zu Trennstrich) */
+   background-color: #1a1a1a;
+   /* Gleiche Farbe wie die Navigationsleiste */
+   display: flex;
+   flex-direction: column;
+   padding: 0;
+   border-bottom-left-radius: 8px;
+   border-bottom-right-radius: 8px;
+   overflow: hidden;
+   /* Verhindert, dass der Hover-Hintergrund des letzten Elements über die abgerundeten Ecken ragt */
+   /* box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2); */
+   z-index: 1000;
+
+   /* Ease-in und Ease-out Effekt */
+   opacity: 0;
+   visibility: hidden;
+   transform: translateY(-10px);
+   transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out, visibility 0.3s ease-in-out;
+}
+
+.nav-item-dropdown:hover .dropdown-content {
+   opacity: 1;
+   visibility: visible;
+   transform: translateY(0);
+}
+
+.dropdown-content a,
+.dropdown-content a:visited,
+.dropdown-content a:active {
+   color: whitesmoke;
+   padding: 12px 0;
+   text-decoration: none;
+   text-align: center;
+   width: 100%;
+   font-size: 0.95rem;
+   transition: color 0.2s ease;
+}
+
+.dropdown-content a:hover {
+   color: #cccccc;
+}
+
+.chevron-hover {
+   display: inline-block;
+   width: 16px;
+   height: 16px;
+   transform: rotate(90deg);
+   vertical-align: middle;
+   margin-left: 2px;
+   /* Näher am Text */
+   transition: 0.3s ease;
+}
+
+.chevron-hover img {
+   width: 100%;
+   height: auto;
+   display: block;
+}
+
+.nav-item-dropdown:hover .chevron-hover {
+   transform: rotate(270deg);
+}
+
+.hover-effekt,
+.hover-effekt:visited,
+.hover-effekt:active {
+   text-decoration: none;
+   color: whitesmoke;
+   transition: color 0.2s ease;
+}
+
+.hover-effekt:hover {
+   color: #cccccc;
+}
+
+.farbe-news {
+   background-color: #EEEEF2;
+   padding-top: 20px;
+}
+
+.farbe-news-2 {
+   padding-top: 80px;
+   padding-bottom: 30px;
+}
+
+.grid-design {
+   display: grid;
+   grid-template-columns: repeat(3, 400px);
+   justify-content: space-evenly;
+}
+
+.news-bild-1 {
+   border-top-left-radius: 30px;
+   border-top-right-radius: 30px;
+   width: 100%;
+   height: auto;
+   aspect-ratio: 16 / 9;
+   object-fit: cover;
+   display: block;
+}
+
+.container1 {
+   margin-bottom: 30px;
+   background-color: whitesmoke;
+   border-radius: 30px;
+   align-items: center;
+   overflow: hidden;
+}
+
+.news-text-1 {
+   width: 100%;
+   height: 50%;
+   padding-left: 30px;
+   padding-right: 20px;
+   padding-top: 6px;
+   padding-bottom: 20px;
+   box-sizing: border-box;
+}
+
+.news-text-2 {
+   width: 100%;
+   height: 50%;
+   padding-left: 30px;
+   padding-right: 20px;
+   padding-top: 6px;
+   padding-bottom: 20px;
+   box-sizing: border-box;
+   background-color: #EEEEF2;
+}
+
+.kategorie {
+   color: #6e6e73;
+}
+
+.zeilenumbruch-verhindern {
+   white-space: nowrap;
+}
+
+.news-link {
+   text-decoration: none;
+   color: #078efb;
+   transition: color 0.2s ease;
+}
+
+.news-link:hover {
+   color: #1a73e8;
+}
+
+/* ===== Tablet & Laptop (unter 1250px) ===== */
+@media (max-width: 1280px) {
+   .grid-design {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+      padding: 0 28px;
+   }
+}
+
+/* ===== Handy (unter 830px) ===== */
+@media (max-width: 830px) {
+   .grid-design {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+      padding: 0 20px;
+   }
+
+   .news-text-1 {
+      padding-left: 20px;
+      padding-right: 16px;
+   }
+
+   .news-text-2 {
+      padding-left: 20px;
+      padding-right: 16px;
+   }
+
+   .zeilenumbruch-verhindern {
+      white-space: normal;
+   }
+}
+
+.ueberschrift-rechtliches {
+   font-weight: bold;
+   margin: 0 0 6px 0;
+}
+
+.unterpunkte-rechtliches a {
+   color: black;
+   text-decoration: none;
+   transition: color 0.2s ease;
+   display: block;
+   line-height: 1.5;
+}
+
+.unterpunkte-rechtliches {
+   list-style-type: none;
+   margin: 0;
+   padding-left: 0;
+}
+
+.unterpunkte-rechtliches li {
+   margin: 0;
+   padding: 0;
+   line-height: 1.5;
+}
+
+.unterpunkte-rechtliches a:hover {
+   color: #777777;
+}
+
+.copyright {
+   margin-top: 6px;
+}
+
+.ueberschrift-version {
+   font-weight: bold;
+   margin: 0 0 6px 0;
+}
+
+.unterpunkte-version {
+   list-style: none;
+   margin: 0;
+   padding-left: 0;
+   margin-top: 7px;
+}
+
+.unterpunkte-version li {
+   margin: 0;
+   padding: 0;
+   line-height: 1.5;
+}
+
+.unterpunkte-version li:last-child {
+   margin-bottom: 6px;
+}
+
+.version-liste {
+   text-decoration: none;
+   color: black;
+   transition: color 0.2s ease;
+}
+
+.version-liste:hover {
+   color: #777777;
+}
+
+.grid-impressum {
+   display: flex;
+   justify-content: space-between;
+   align-items: flex-start;
+   padding-top: 15px;
+   padding-left: 30px;
+   padding-right: 30px;
+   padding-bottom: 10px;
+}
+
+.sponsor-bild img {
+   width: 300px;
+   height: auto;
+   display: block;
+}
+
+.nach-innen {
+   padding-left: 40px;
+   padding-right: 40px;
+}
+
+/* =========================================================
+   TABELLEN DESIGN
+   ========================================================= */
+table {
+   width: 100%;
+   border-collapse: collapse;
+   background-color: #EEEEF2;
+   border-radius: 8px;
+   overflow: hidden;
+   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+   margin-bottom: 30px;
+}
+
+th,
+td {
+   padding: 16px 24px;
+   text-align: left;
+}
+
+th {
+   background-color: #1a1a1a;
+   color: whitesmoke;
+   font-weight: 600;
+   text-transform: uppercase;
+   font-size: 0.85rem;
+   letter-spacing: 0.5px;
+}
+
+tr {
+   border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+   transition: background-color 0.2s ease;
+}
+
+tr:last-child {
+   border-bottom: none;
+}
+
+.uhrzeit-dienstag {
+   font-size: 12px;
+}
+
+.der-x-te-text {
+   margin-bottom: 35px;
+}
+
+.abstand-oben-trainingszeiten {
+   margin-top: 35px;
+   margin-bottom: 35px;
+}
+
+@media only screen and (max-width: 700px) {
+   .nach-innen {
+      padding-left: 16px;
+      padding-right: 16px;
+   }
+
+   table {
+      background-color: transparent;
+      box-shadow: none;
+      border-radius: 0;
+      overflow: visible;
+   }
+
+   thead {
+      display: none;
+   }
+
+   tbody,
+   tr,
+   td {
+      display: block;
+      width: 100%;
+   }
+
+   tr {
+      background-color: #EEEEF2;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      border-bottom: none;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+   }
+
+   tr:last-child {
+      margin-bottom: 0;
+   }
+
+   td {
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+      line-height: 1.5;
+   }
+
+   td:first-child {
+      padding-top: 0;
+      font-weight: 700;
+      font-size: 1.05rem;
+   }
+
+   td:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+   }
+
+   td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #6e6e73;
+      margin-bottom: 4px;
+   }
+}
+
+.header-icons {
+   display: flex;
+   align-items: center;
+   /* Zentriert die Icons perfekt auf einer horizontalen Linie */
+   gap: 15px;
+   /* Abstand zwischen Suche und Menü */
+}
+
+/* 2. Vereinheitlichung der Bildgrößen und Icon-Container */
+.hero-icon-1,
+.hero-icon-2 {
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   position: relative;
+   width: 28px;
+   height: 28px;
+   cursor: pointer;
+}
+
+.hero-icon-1 img,
+.hero-icon-2 img {
+   display: block;
+   position: absolute;
+   top: 50%;
+   left: 50%;
+   width: 26px;
+   height: 26px;
+   object-fit: contain;
+   transform: translate(-50%, -50%);
+}
+
+.hero-icon-1 .search-close-icon,
+.hero-icon-2 .close-icon {
+   display: none;
+}
+
+@media only screen and (max-width: 490px) {
+   h1 {
+      display: none;
+   }
+}
+
+@media only screen and (min-width: 950px) {
+   .hero-icon-2 {
+      display: none;
+   }
+}
+
+@media only screen and (max-width: 950px) {
+   header {
+      border-bottom: 1px solid #1a1a1a;
+   }
+
+   header:has(.such-panel.offen),
+   header:has(nav.offen) {
+      border-bottom-color: transparent;
+   }
+
+   nav {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      background-color: #1a1a1a;
+      z-index: 1001;
+      transform: translateY(-12px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+         opacity 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+         visibility 0.35s step-end;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+   }
+
+   nav.offen {
+      transform: translateY(0);
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+         opacity 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+         visibility 0.35s step-start;
+   }
+
+   nav ul {
+      flex-direction: column;
+      align-items: stretch;
+      padding: 8px 0;
+   }
+
+   nav ul li {
+      padding: 12px 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      justify-content: flex-start;
+      flex: none;
+   }
+
+   nav ul li:last-child {
+      border-bottom: none;
+   }
+
+   nav ul li.divider {
+      display: none;
+   }
+
+   .nav-item-dropdown {
+      flex-direction: column;
+      align-items: flex-start;
+   }
+
+   .dropdown-content {
+      position: static;
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      box-shadow: none;
+      padding-left: 16px;
+      background-color: transparent;
+      display: none;
+   }
+
+   .nav-item-dropdown:hover .dropdown-content,
+   .nav-item-dropdown.aktiv .dropdown-content {
+      display: flex;
+   }
+}
+
+/* =========================================================
+   SUCHE BACKDROP (BLUR OVERLAY)
+   ========================================================= */
+
+.search-backdrop {
+   position: fixed;
+   top: 0;
+   left: 0;
+   width: 100vw;
+   height: 100vh;
+   background-color: rgba(0, 0, 0, 0.3);
+   z-index: 990;
+   opacity: 0;
+   visibility: hidden;
+   pointer-events: none;
+   transition: opacity 0.30s cubic-bezier(0.4, 0, 0.6, 1),
+      visibility 0.30s step-end;
+}
+
+.search-backdrop.aktiv {
+   opacity: 1;
+   visibility: visible;
+   pointer-events: auto;
+   backdrop-filter: blur(12px);
+   -webkit-backdrop-filter: blur(12px);
+   transition: opacity 0.30s cubic-bezier(0.4, 0, 0.6, 1),
+      visibility 0.30s step-start;
+}
+
+.such-panel {
+   position: absolute;
+   top: 100%;
+   left: 0;
+   width: 100%;
+   max-height: 85vh;
+   overflow-y: auto;
+   background-color: whitesmoke;
+   color: #222222;
+   transform: translateY(-12px);
+   opacity: 0;
+   visibility: hidden;
+   pointer-events: none;
+   transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+      opacity 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+      visibility 0.35s step-end;
+   z-index: 1001;
+   box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+}
+
+.such-panel.offen {
+   transform: translateY(0);
+   opacity: 1;
+   visibility: visible;
+   pointer-events: auto;
+   transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+      opacity 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+      visibility 0.35s step-start;
+}
+
+.such-panel-inner {
+   padding: 24px 40px;
+   max-width: 1200px;
+   margin: 0 auto;
+   background-color: whitesmoke;
+}
+
+#such-input {
+   width: 100%;
+   padding: 12px 16px;
+   font-size: 24px;
+   background-color: whitesmoke;
+   color: #222222;
+   outline: none;
+   border: none;
+   box-shadow: none;
+   margin-left: -16px;
+}
+
+/* Absolut kein Rand oder Schatten beim Reinklicken */
+#such-input:focus {
+   border: none;
+   outline: none;
+   box-shadow: none;
+}
+
+#such-input::placeholder {
+   color: #777777;
+   /* Etwas dunkler für bessere Lesbarkeit auf Whitesmoke */
+}
+
+.such-ergebnisse {
+   margin-top: 0;
+}
+
+.such-ergebnisse:not(:empty) {
+   margin-top: 16px;
+}
+
+.such-ergebnisse p {
+   color: #555555;
+   margin: 0;
+   padding: 10px 12px;
+   font-style: italic;
+}
+
+.such-ergebnisse a {
+   display: block;
+   color: #222222;
+   text-decoration: none;
+   padding: 10px 12px;
+   border-radius: 6px;
+   border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+   transition: background-color 0.15s ease, transform 0.15s ease, color 0.15s ease;
+}
+
+/* Hover-Effekt: Text wird tiefschwarz, Hintergrund bricht dezent aus */
+.such-ergebnisse a:hover {
+   background-color: rgba(0, 0, 0, 0.05);
+   color: #000000;
+   transform: translateX(6px);
+}
+
+/* Quick Links im Such-Panel */
+.quick-links-bereich {
+   margin-top: 24px;
+}
+
+.quick-links-titel {
+   font-size: 12px;
+   font-weight: 600;
+   text-transform: uppercase;
+   letter-spacing: 0.6px;
+   color: #5e5c5c;
+   margin-top: -8px;
+   margin-bottom: 9px;
+}
+
+.quick-links-liste {
+   display: flex;
+   flex-direction: column;
+   gap: 8px;
+}
+
+.quick-link-tag {
+   display: block;
+   color: #777777;
+   text-decoration: none;
+   font-size: 14px;
+   font-weight: 500;
+   transition: 0.2s ease;
+}
+
+.quick-link-tag:hover {
+   color: #000000;
+}
+
+/* Footer Mobile/Tablet Media Query */
+@media only screen and (max-width: 950px) {
+   .grid-impressum {
+      flex-direction: column;
+      gap: 25px;
+   }
+}
+
+/* --- News-Artikel Detailseite --- */
+.news-article {
+   width: 50%;
+   margin: 40px auto;
+}
+
+.article-title {
+   margin: 0 0 15px 0;
+   text-align: left;
+   font-size: 40px;
+   overflow-wrap: break-word;
+}
+
+.article-divider {
+   width: 100%;
+   border: none;
+   border-top: 1px solid #1a1a1a;
+   margin: 0 0 20px 0;
+}
+
+.article-image {
+   width: 100%;
+   height: auto;
+   display: block;
+   border-radius: 1px;
+}
+
+.article-text {
+   width: 100%;
+   margin-top: 0;
+   margin-bottom: 20px;
+   text-align: justify;
+   hyphens: auto;
+   overflow-wrap: break-word;
+   line-height: 1.6;
+   font-size: 16px;
+   color: #333333;
+}
+
+/* Erster Absatz erhält Abstand zum Bild */
+.article-text:first-of-type {
+   margin-top: 30px;
+}
+
+.article-date {
+   width: 100%;
+   margin-top: 15px;
+   text-align: left;
+   overflow-wrap: break-word;
+   line-height: 1.6;
+   font-size: 16px;
+   color: #333333;
+   white-space: pre-line;
+}
+
+/* --- Responsives Design: Laptops / mittlere Bildschirme --- */
+@media only screen and (max-width: 1350px) and (min-width: 1051px) {
+   .news-article {
+      width: 65%;
+      margin: 35px auto;
+   }
+
+   .article-title {
+      font-size: 36px;
+   }
+}
+
+/* --- Responsives Design für Tablets & Smartphones --- */
+@media only screen and (max-width: 1050px) {
+   .news-article {
+      width: 80%;
+      /* Nutzt auf Tablets deutlich mehr Fläche */
+      margin: 30px auto;
+   }
+
+   .article-title {
+      font-size: 32px;
+      /* Titel leicht verkleinern */
+   }
+}
+
+@media only screen and (max-width: 600px) {
+   .news-article {
+      width: 92%;
+      /* Fast die gesamte Bildschirmbreite auf dem Handy */
+      margin: 20px auto;
+      /* Weniger Rand außen */
+   }
+
+   .article-title {
+      font-size: 26px;
+      /* Handygerechte Überschrift */
+   }
+
+   .article-text {
+      margin-top: 25px;
+      /* Kompakterer Abstand zum Bild */
+      font-size: 15px;
+      /* Angenehm lesbare Handy-Schriftgröße */
+   }
+}
+
+
+/* =========================================================
+   BARRIEREFREIHEIT: REDUCED MOTION (Bewegungsreduzierung)
+   Wenn Nutzer im Betriebssystem / Browser "Animationen reduzieren"
+   aktiviert haben (z. B. bei Reisekrankheit / Schwindel / Vestibulärstörungen).
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+
+   *,
+   *::before,
+   *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+   }
+
+   /* Scroll- und Reveal-Elemente sofort sichtbar und unverschoben schalten */
+   .services-grid .service-box,
+   .service-box {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+      transition-delay: 0ms !important;
+   }
+}
+
+.section-services {
+   background-color: #EEEEF2;
+   isolation: isolate;
+   /* zwingt Section auf eigenen Paint-Layer -> Hintergrund ist vor den Boxen gerastert */
+   padding: 40px 5%;
+   padding-top: 50px;
+   padding-bottom: 50px;
+}
+
+.section-services h2 {
+   font-size: 36px;
+   margin-top: 0;
+   margin-bottom: 50px;
+   text-align: center;
+   max-width: none;
+}
+
+.services-grid {
+   display: grid;
+   grid-template-columns: repeat(4, 1fr);
+   gap: 20px;
+   align-items: end;
+   /* Hält alle 4 Boxen unten exakt auf einer Linie! */
+}
+
+.service-box {
+   margin: 0 auto;
+   opacity: 0;
+   transform: translate3d(0, 32px, 0);
+   transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.8s ease-out;
+}
+
+.services-grid.is-preparing .service-box {
+   will-change: transform, opacity;
+}
+
+.services-grid.is-visible .service-box,
+.service-box.is-visible {
+   opacity: 1;
+   transform: translate3d(0, 0, 0);
+}
+
+.services-grid.is-visible .service-box:nth-child(1) {
+   transition-delay: 0ms;
+}
+
+.services-grid.is-visible .service-box:nth-child(2) {
+   transition-delay: 150ms;
+}
+
+.services-grid.is-visible .service-box:nth-child(3) {
+   transition-delay: 300ms;
+}
+
+.services-grid.is-visible .service-box:nth-child(4) {
+   transition-delay: 450ms;
+}
+
+.section-services hr {
+   border: none;
+   border-top: 1px solid #1a1a1a;
+   width: 100%;
+}
+
+.farbe-news-2 h3 {
+   font-size: 36px;
+   margin-top: -40px;
+   text-align: center;
+}
